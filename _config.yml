@@ -1,0 +1,4 @@
+# Site settings for the GitHub Pages build (.github/workflows/static.yml).
+title: Lumin
+description: Legal documents for the Lumin app
+exclude: [CLAUDE.md, README.md]
