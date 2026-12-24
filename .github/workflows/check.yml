@@ -30,3 +30,24 @@ jobs:
           else
             python .github/scripts/check_published.py
           fi
+
+  # The same build as static.yml, so a page that would not be built fails here.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check and complete the built site
+        run: bash .github/scripts/finish_site.sh _site
+      - name: Show what would be published
+        run: |
+          find _site -type f | sort
+          grep -o 'href="[^"]*"' _site/index.html
