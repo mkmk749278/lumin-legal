@@ -6,6 +6,6 @@ Public legal documents for the Lumin app.
 - [Terms of Service](./terms.md)
 - [Risk Disclosure](./risk.md)
 
-**Last updated:** 2026-05-20
+**Last updated:** 2026-12-24
 
 For support inquiries, contact: mulakapati446@gmail.com

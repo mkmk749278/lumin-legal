@@ -1,9 +1,9 @@
 # Privacy Policy
 
 **Effective date:** 2026-05-20
-**Last updated:** 2026-09-27
+**Last updated:** 2026-12-24
 
-This Privacy Policy explains how Lumin ("we", "us") collects, uses, stores, and protects information when you use the Lumin Android application (the "App") and the related signal-delivery services (the "Service"). By using the App you consent to the practices described below.
+This Privacy Policy explains how Lumin ("we", "us") collects, uses, stores, and protects information when you use the Lumin application for Android or its web version (together, the "App") and the related signal-delivery services (the "Service"). By using the App you consent to the practices described below.
 
 ## 1. Who we are
 
@@ -19,7 +19,7 @@ You can open the App and browse closed signals, market data and charts without c
 ### 2.1 Account information
 - Mobile phone number — used for sign-in via Firebase Authentication (OTP-based), only when you create an account.
 - Display name, country, timezone, preferred currency — collected during sign-up to personalise the App.
-- Telegram chat identifier — when you subscribe to the paid signal channel, your Telegram account ID is linked to your Lumin account so we can deliver signals.
+- Telegram chat identifier — only if you link Telegram to receive a one-time sign-in code. Signals are shown in the App and sent as push notifications. We do not deliver signals through Telegram.
 
 ### 2.2 Binance API key information *(only if you opt into auto-execution)*
 If — and only if — you choose to enable server-side auto-execution on your Binance Futures account, you provide us a Binance API key. This key:
@@ -30,7 +30,7 @@ If — and only if — you choose to enable server-side auto-execution on your B
 
 We **never** receive or store funds, custody assets, or hold private keys to any wallet. Your funds remain in your Binance account at all times. The API key is a revocable trade-authorisation token, not a custody instrument.
 
-The API key is encrypted using Google Cloud KMS envelope encryption at the point of receipt, and is only decrypted in-memory by an isolated signing service when placing a single order on your behalf. Plaintext keys are never written to disk, logs, or error traces.
+The API key is encrypted using Google Cloud KMS envelope encryption at the point of receipt, and is only decrypted in memory by an isolated signing service when it signs a request to the exchange for you, such as placing or cancelling an order or reading your futures balance and positions. Plaintext keys are never written to disk, logs, or error traces.
 
 ### 2.2A CoinDCX API key information *(only if you choose CoinDCX)*
 If you choose CoinDCX as your trading platform, you provide a CoinDCX API key and secret. They are encrypted and handled exactly as a Binance key is (above). With the key we also store:
@@ -43,14 +43,23 @@ If you choose CoinDCX as your trading platform, you provide a CoinDCX API key an
 - Signals dispatched to you, with outcome (placed / rejected / skipped) and the exchange's error code if rejected.
 - Per-user preferences: position notional, leverage cap, max concurrent positions, symbol allowlist.
 - Order placement events: timestamp, symbol, direction, qty, status.
+- Futures balance, positions and order status read from your connected exchange account, so we can manage your trades and show them to you.
+- Paper-trading (simulated) trades and results.
 
-### 2.4 Technical information
-- App version, Android version, device locale.
-- Approximate region (derived from your IP address at the API server) — used to enforce regional availability of the auto-execution feature.
-- Crash reports and basic usage analytics via Firebase Crashlytics.
+### 2.4 Subscriptions and referrals
+- Google Play purchase records — when you subscribe, we receive a purchase token, the plan you bought, its status and its expiry date. We verify these with Google to unlock your plan. We never receive your card or other payment-method details.
+- Web purchase records — an order reference, the plan, the amount and the payment status.
+- Free-trial and referral records — whether you used a free trial, your invite code, which accounts joined with it, and any rewards or commission you earned. If you claim a commission, you also give us the payout details needed to pay you.
 
-### 2.5 What we DO NOT collect
-- Your Binance password or 2FA codes (we never see these — you create the API key on Binance directly).
+### 2.5 Technical information
+- Your IP address — used to keep the Service secure and limit abuse — and the country it indicates, used to enforce regional availability of the auto-execution feature.
+- Push notifications — the App uses Firebase Cloud Messaging, which gives your device a token held by Google. We send notifications to topics ("signals" and "alerts"), not to individual devices, and we do not store your device token. You can turn each topic off in the App.
+- Service logs — records of requests, sign-ins and errors on our server, used to run and debug the Service.
+
+The App does not include a crash-reporting or usage-analytics tool.
+
+### 2.6 What we DO NOT collect
+- Your exchange password or 2FA codes (we never see these — you create the API key on Binance or CoinDCX directly).
 - Wallet private keys or seed phrases.
 - Precise device location.
 - Contacts, call history, SMS messages.
@@ -58,10 +67,11 @@ If you choose CoinDCX as your trading platform, you provide a CoinDCX API key an
 
 ## 3. How we use the information
 
-- **Account information** — to authenticate you, deliver signals to your Telegram, and provide customer support.
-- **Binance API key** — exclusively to place orders matching dispatched signals on your account, with per-user safety caps (symbol allowlist, position notional cap, rate limits, global kill switch).
+- **Account information** — to authenticate you, personalise the App and provide customer support.
+- **Exchange API key (Binance or CoinDCX)** — to place and manage orders on your account for signals or trades you have turned on or requested, and to read the related balance and positions, with safety caps (including a position-size cap, rate limits and a global kill switch).
 - **Trading activity** — to surface the Recent Activity card in the App, debug issues, and generate the aggregate signal-quality reports we use to improve the Service.
-- **Technical information** — to detect crashes, debug platform-specific issues, and enforce regional availability per Section 9.
+- **Subscriptions and referrals** — to unlock the plan you bought, give referral rewards and pay commissions.
+- **Technical information** — to send notifications, keep the Service secure, fix problems and enforce regional availability per Section 9.
 
 We do **not** use your personal information for advertising, do not sell it to third parties, and do not share it with marketing networks.
 
@@ -70,28 +80,32 @@ We do **not** use your personal information for advertising, do not sell it to t
 Where you are located in the UK or EU, our legal bases for processing are:
 - **Performance of a contract** — most processing (delivering signals, executing orders) is necessary to provide the Service you signed up for.
 - **Consent** — the consent gate inside the App captures your affirmative consent to first-launch terms; you may withdraw consent by deleting your account.
-- **Legitimate interest** — crash reporting and basic usage analytics, balanced against your privacy.
+- **Legitimate interest** — keeping the Service secure, preventing abuse and fixing problems, balanced against your privacy.
 
 ## 5. Sharing your information
 
-We share information with the following processors only to the extent necessary:
+We share information with the following services only to the extent necessary:
 
-- **Google (Firebase Auth, Crashlytics, Cloud KMS, Cloud Firestore)** — authentication, crash reporting, encryption-key management, encrypted-key blob storage.
-- **Binance** — order placement against your account (using the API key you provided).
-- **CoinDCX** — order placement against your account, if you chose CoinDCX (using the API key you provided).
+- **Google (Firebase Authentication, Firebase Cloud Messaging, Cloud KMS, Cloud Firestore)** — sign-in, push notifications, encryption-key management, and storage of encrypted keys and trading records.
+- **Binance** — orders and account reads using the API key you provided. The App also loads public market prices and charts directly from Binance, so Binance can see your device's IP address even if you have not connected an account.
+- **CoinDCX** — orders and account reads, if you chose CoinDCX (using the API key you provided).
 - **Google Play** — subscription purchases in the Android app. We receive a purchase token from Google Play and verify it with Google to confirm which tier you bought; Google Play's own privacy policy governs the payment itself.
 - **NOWPayments** — cryptocurrency purchases on the web version of the App. We send NOWPayments an order reference (an internal account number and the tier you chose) and the amount due. You pay on NOWPayments' own page, and any information you give them there (for example a refund address or email) is handled under NOWPayments' privacy policy.
-- **Telegram** — signal delivery to your Telegram account.
+- **Cloudflare** — carries traffic between the App and our server and tells us the country of the connection.
+- **Hosting and backup providers** — our server runs on a rented server, and encrypted backups are stored with GitHub.
+- **Telegram** — delivers a sign-in code, only if you linked Telegram. We also use Telegram for internal alerts about new sign-ups, key connections, trials and payments. These contain an internal account number and a masked phone number, never the full number.
 
 We do not share your information with any other third party except where legally compelled (e.g. valid court order).
 
 ## 6. Data retention
 
-- **Account information** — retained while your account is active; deleted within 30 days of account deletion request.
-- **Binance API key** — deleted immediately upon account deletion or upon disconnection via the in-app "Disconnect Binance" action.
+- **Account information** — kept while your account is active. Deleting your account in the App immediately removes your profile and preferences from our main database. Your sign-in record is deleted within 30 days.
+- **Binance API key** — deleted immediately upon account deletion or when you disconnect Binance in the App.
 - **CoinDCX API key** — deleted immediately upon account deletion or upon removal in the App (Trading platform → Remove key). Removal is refused while a CoinDCX trade is still open, so its stop is never orphaned; the stop and target of any trade open at account deletion stay on CoinDCX, where they were placed.
-- **Trading activity history** — retained for 12 months from event date for audit purposes; aggregated thereafter (no per-user identifiability).
-- **Crash reports** — retained for 90 days by Firebase Crashlytics.
+- **Trading activity history** — kept while your account is active, then deleted within 30 days of account deletion. Aggregated signal statistics that do not identify you may be kept.
+- **Purchase and commission records** — kept after account deletion for as long as needed for tax, accounting, refunds and fraud prevention.
+- **Encrypted backups** — deleted data can remain in backups for up to 30 more days before they are replaced.
+- **Telegram alerts to us** — the masked alerts described in Section 5 can remain in our Telegram history.
 
 ## 7. Your rights
 
@@ -99,7 +113,7 @@ You may exercise the following rights:
 
 - **Access** — request a copy of the personal data we hold about you.
 - **Correction** — request correction of inaccurate data.
-- **Deletion** — request deletion of your account and associated data, either via the **Settings → Delete account** option in the App or by emailing mulakapati446@gmail.com. The in-app option performs the deletion immediately; email requests are completed within 30 days.
+- **Deletion** — request deletion of your account and associated data, either via **Account → Delete account** in the App or by emailing mulakapati446@gmail.com. The in-app option revokes your API keys and removes your profile immediately; the remaining records are deleted as described in Section 6. Email requests are completed within 30 days.
 - **Portability** — request a machine-readable export of your data.
 - **Object** — object to processing based on legitimate interest.
 
@@ -118,7 +132,7 @@ No security measure is perfect. You are responsible for the security of your own
 
 ## 9. Regional availability
 
-The auto-execution feature is enabled only in selected regions to comply with local financial regulations. As of this policy's effective date, auto-execution is available in **India, the United Kingdom, and the European Union**. It is NOT available in the United States, China, or Bangladesh. The signals-viewer feature is available in all regions where the App is distributed via Google Play.
+The auto-execution feature is not offered in every region, to comply with local financial regulations. It is NOT available in the United States, China or Bangladesh, and we may restrict it in further regions. The signals-viewer feature is available in all regions where the App is distributed via Google Play.
 
 ## 10. Children
 
